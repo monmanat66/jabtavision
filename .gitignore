@@ -1,0 +1,33 @@
+# Local credentials and runtime data
+.env
+.env.*
+!.env.example
+camera.txt
+**/data/
+*.sqlite3
+*.sqlite3-*
+*.db
+*.log
+*.log.*
+*.pid
+*.sock
+*.pem
+*.key
+
+# Dependencies, generated output, and local test artifacts
+node_modules/
+.venv/
+venv/
+.next/
+dist/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.tsbuildinfo
+test-results/
+playwright-report/
+artifacts/
+coverage/
+.DS_Store
+*.pt
+*.onnx

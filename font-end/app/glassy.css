@@ -1,0 +1,1525 @@
+/* Brighter mint glass surfaces; layout and data behavior stay in globals.css. */
+:root {
+  --app-bg: #effaf3;
+  --sidebar-bg: #e6f8ed;
+  --surface: #fbfffc;
+  --surface-muted: #e7f7ed;
+  --primary: #77d9ac;
+  --primary-hover: #63c99b;
+  --primary-soft: #d8f5e5;
+  --secondary: #9cdec0;
+  --text-primary: #1d3c30;
+  --text-secondary: #4d7260;
+  --text-subtle: #587764;
+  --accent: #257856;
+  --primary-text: #143d2c;
+  --primary-border: #86d8b2;
+  --border-soft: #d2eadb;
+  --chart-mint: #73dcb5;
+  --chart-line: #319b73;
+  --focus-ring: #4f9c7b;
+  --glass-surface: rgba(255, 255, 251, 0.7);
+  --glass-raised: rgba(255, 255, 253, 0.84);
+  --glass-sidebar: rgba(243, 255, 247, 0.68);
+  --glass-edge: rgba(255, 255, 255, 0.9);
+  --glass-highlight: rgba(255, 255, 255, 0.88);
+  --glass-input: rgba(255, 255, 255, 0.76);
+  --glass-shadow:
+    0 12px 32px rgba(57, 113, 83, 0.075), inset 0 1px 0 var(--glass-highlight);
+  --glass-inset: inset 0 1px 0 var(--glass-highlight);
+}
+html[data-theme="dark"] {
+  --app-bg: #18382d;
+  --sidebar-bg: #244b3d;
+  --surface: #244a3a;
+  --surface-muted: #315c47;
+  --primary: #9ae8be;
+  --primary-hover: #b2f0ce;
+  --primary-soft: #345e48;
+  --text-primary: #edf9ee;
+  --text-secondary: #c0d8c7;
+  --text-subtle: #b1cbb9;
+  --accent: #a6efca;
+  --primary-border: #a0dcb8;
+  --primary-text: #153e2c;
+  --chart-mint: #97e6bf;
+  --chart-line: #97e6bf;
+  --border-soft: #436e56;
+  --glass-surface: rgba(39, 75, 58, 0.76);
+  --glass-raised: rgba(42, 81, 63, 0.9);
+  --glass-sidebar: rgba(33, 70, 53, 0.78);
+  --glass-edge: rgba(186, 235, 204, 0.19);
+  --glass-highlight: rgba(213, 255, 228, 0.12);
+  --glass-input: rgba(26, 62, 44, 0.76);
+  --glass-shadow:
+    0 14px 34px rgba(5, 30, 18, 0.13), inset 0 1px 0 var(--glass-highlight);
+}
+body {
+  background:
+    radial-gradient(ellipse at 9% 8%, #d7f6bc 0, transparent 38%),
+    radial-gradient(ellipse at 89% 12%, #bcefd8 0, transparent 47%),
+    radial-gradient(ellipse at 64% 90%, #e3f3cb 0, transparent 44%),
+    var(--app-bg);
+  background-attachment: fixed;
+}
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(ellipse at 6% 5%, #3a5d37 0, transparent 42%),
+    radial-gradient(ellipse at 92% 20%, #27684f 0, transparent 48%),
+    var(--app-bg);
+  background-attachment: fixed;
+}
+.panel,
+.metric-card,
+.home-camera-panel,
+.filter-bar,
+.occupancy-panel,
+.insight-strip,
+.camera-card,
+.source-date-notice,
+.system-health {
+  background: var(--glass-surface);
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  backdrop-filter: blur(18px) saturate(120%);
+}
+.sidebar {
+  background: var(--glass-sidebar);
+  border-right: 1px solid var(--glass-edge);
+  box-shadow:
+    inset -1px 0 0 var(--glass-highlight),
+    8px 0 30px #417a5610;
+  -webkit-backdrop-filter: blur(24px) saturate(120%);
+  backdrop-filter: blur(24px) saturate(120%);
+}
+.sidebar::after {
+  opacity: 0.45;
+}
+.topbar {
+  background: linear-gradient(100deg, transparent, var(--glass-surface));
+  border-bottom: 1px solid var(--glass-edge);
+}
+.brand-mark,
+html[data-theme="dark"] .brand-mark {
+  background: linear-gradient(145deg, #a1ebc1, #4daf86);
+  color: #173f2e;
+  box-shadow:
+    0 6px 18px #45997724,
+    inset 0 1px 0 #ffffff8c;
+}
+.side-link.active,
+.side-link.active:hover {
+  background: linear-gradient(130deg, #a3e9bc, #73d6a6);
+  color: #163e2b;
+  box-shadow:
+    0 8px 20px #40976a22,
+    inset 0 1px 0 #ffffffa8;
+}
+html[data-theme="dark"] .side-link.active,
+html[data-theme="dark"] .side-link.active:hover {
+  background: linear-gradient(130deg, #b0eec6, #87d9af);
+  color: #153b29;
+}
+.header-icon,
+.theme-toggle,
+.user-menu summary,
+.button:not(.button-primary):not(.button-danger),
+html[data-theme="dark"] .theme-toggle {
+  background: var(--glass-raised);
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-inset);
+}
+.user-popover,
+.modal {
+  background: var(--glass-raised);
+  border-color: var(--glass-edge);
+  box-shadow:
+    0 22px 70px #1c50352b,
+    var(--glass-inset);
+  -webkit-backdrop-filter: blur(26px) saturate(120%);
+  backdrop-filter: blur(26px) saturate(120%);
+}
+.modal::backdrop {
+  background: rgba(21, 53, 38, 0.28);
+}
+.button-primary,
+html[data-theme="dark"] .button-primary {
+  background: linear-gradient(140deg, var(--primary), var(--primary-hover));
+  border-color: var(--primary-border);
+  color: var(--primary-text);
+  box-shadow:
+    0 5px 14px #3994641f,
+    var(--glass-inset);
+}
+.button-primary:hover:not(:disabled) {
+  filter: brightness(1.035);
+}
+.field input,
+.field select,
+.field textarea,
+.search-field,
+.filter-select,
+.camera-brand-option {
+  background: var(--glass-input);
+  border-color: var(--border-soft);
+  box-shadow: var(--glass-inset);
+}
+.range-group {
+  background: var(--glass-input);
+  box-shadow: var(--glass-inset);
+}
+.range-group button.selected,
+html[data-theme="dark"] .range-group button.selected {
+  background: var(--primary-soft);
+  color: var(--accent);
+  box-shadow:
+    0 2px 8px #285c3d0f,
+    var(--glass-inset);
+}
+.home-kpi-icon,
+.home-kpi-icon.teal,
+.metric-icon.purple,
+.metric-icon.green {
+  background: var(--primary-soft);
+  box-shadow: var(--glass-inset);
+}
+.home-kpi-icon.teal {
+  color: var(--accent);
+}
+.camera-brand-selected,
+.camera-brand-option.is-selected {
+  background: var(--primary-soft);
+  box-shadow: var(--glass-inset);
+}
+.camera-wizard .form-actions {
+  background: var(--glass-raised);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.donut > div {
+  background: var(--surface);
+}
+/* Avoid adding a second frosted layer on top of camera pixels. */
+.home-camera-panel .camera-card {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .panel,
+  .metric-card,
+  .home-camera-panel,
+  .filter-bar,
+  .occupancy-panel,
+  .insight-strip,
+  .camera-card,
+  .source-date-notice,
+  .system-health,
+  .sidebar,
+  .modal,
+  .user-popover,
+  .camera-wizard .form-actions {
+    background: var(--surface);
+  }
+}
+@media (max-width: 767px) {
+  body,
+  html[data-theme="dark"] body {
+    background-attachment: scroll;
+  }
+  .panel,
+  .metric-card,
+  .home-camera-panel,
+  .filter-bar {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .home-camera-panel .camera-card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .panel,
+  .metric-card,
+  .home-camera-panel,
+  .filter-bar,
+  .occupancy-panel,
+  .insight-strip,
+  .camera-card,
+  .source-date-notice,
+  .system-health,
+  .sidebar,
+  .modal,
+  .user-popover,
+  .camera-wizard .form-actions {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media print {
+  body,
+  html[data-theme="dark"] body {
+    background: white;
+  }
+  .panel,
+  .metric-card,
+  .home-camera-panel,
+  .filter-bar,
+  .occupancy-panel,
+  .insight-strip,
+  .camera-card,
+  .source-date-notice {
+    background: white;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+/* Vehicle categories keep distinct, vivid colors against the glass surfaces. */
+:root {
+  --chart-1: #13b981;
+  --chart-2: #2489f4;
+  --chart-3: #f59b23;
+  --chart-4: #9658ed;
+  --chart-5: #ed4b88;
+  --chart-6: #18b9c9;
+  --chart-bar: #25b88b;
+}
+html[data-theme="dark"] {
+  --chart-1: #29d99d;
+  --chart-2: #4aa2ff;
+  --chart-3: #ffb23e;
+  --chart-4: #b07aff;
+  --chart-5: #ff72a5;
+  --chart-6: #2bd5e2;
+  --chart-bar: #54dbac;
+}
+.average-period {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  min-height: 36px;
+  padding: 4px 10px;
+  margin: 0 0 8px;
+  border: 1px solid var(--primary-border);
+  background: var(--glass-input);
+  color: var(--text);
+  border-radius: 12px;
+  font-size: 12px;
+}
+.home-kpi:first-child .metric-number small {
+  font-size: 12px;
+}
+.home-kpi:first-child .home-chip {
+  font-size: 9px;
+}
+.occupancy-kpi-settings {
+  margin-top: 12px;
+  white-space: normal;
+  text-align: left;
+  font-size: 10px;
+  padding: 6px 9px;
+  gap: 5px;
+}
+.home-kpi .occupancy-warning {
+  font-size: 10px;
+  margin-top: 6px;
+  color: #976421;
+}
+html[data-theme="dark"] .home-kpi .occupancy-warning {
+  color: #f1c98a;
+}
+/* Decorative CCTV mascot replaces the generic video icon in the brand. */
+.brand-mark.brand-mascot {
+  width: 54px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 19px;
+  overflow: visible;
+}
+.page-mascot {
+  display: block;
+  width: 46px;
+  height: 46px;
+  filter: drop-shadow(0 2px 2px #14563720);
+}
+.page-mascot-head {
+  transform-origin: 29px 39px;
+  transition: transform 0.25s ease;
+}
+.page-mascot-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cctv-blink 8s ease-in-out infinite;
+}
+.brand:hover .page-mascot-head,
+.brand:focus-visible .page-mascot-head {
+  transform: rotate(-6deg) translateY(-1px);
+}
+@keyframes cctv-blink {
+  0%,
+  44%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.12);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-mascot-eye {
+    animation: none;
+  }
+  .page-mascot-head {
+    transition: none;
+  }
+  .brand:hover .page-mascot-head,
+  .brand:focus-visible .page-mascot-head {
+    transform: none;
+  }
+}
+.auth-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.auth-card {
+  width: min(100%, 440px);
+  border-radius: 28px;
+  padding: 32px;
+  background: var(--glass-raised);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(20px);
+}
+.auth-card h1 {
+  margin-top: 16px;
+  font-size: 27px;
+}
+.auth-card > p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin: 8px 0 24px;
+}
+.auth-card > small {
+  display: block;
+  color: var(--text-secondary);
+  margin-top: 20px;
+}
+.auth-card .button {
+  width: 100%;
+}
+.role-guide {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.role-guide .panel {
+  padding: 20px;
+}
+.role-guide p {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+.camera-access {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: grid;
+  gap: 12px;
+}
+.user-popover .text-button {
+  display: flex;
+  margin-top: 12px;
+}
+@media (max-width: 1000px) {
+  .role-guide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 580px) {
+  .auth-card {
+    padding: 24px;
+  }
+  .role-guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.occupancy-anchor {
+  margin: 8px 0;
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+.occupancy-audit {
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+}
+.occupancy-audit summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.occupancy-audit p {
+  font-size: 12px;
+  margin-top: 10px;
+  line-height: 1.7;
+}
+.occupancy-audit table {
+  min-width: 490px;
+  font-size: 12px;
+}
+
+/* Parking explorer inherits the application's surfaces and day/night tokens. */
+.parking-page {
+  gap: 20px;
+}
+.parking-page .page-heading {
+  margin-bottom: 0;
+}
+.parking-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.parking-model-badge {
+  display: inline-flex;
+  padding: 8px 14px;
+  border-radius: 30px;
+  background: var(--accent-soft);
+  color: var(--text-secondary);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.parking-capacity-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 26px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  font-size: 12px;
+}
+.parking-capacity-bar > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.parking-capacity-bar strong {
+  font-size: 23px;
+  color: var(--text-primary);
+}
+.parking-capacity-bar small {
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+.parking-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 18px;
+}
+.parking-stage.panel {
+  position: sticky;
+  top: 18px;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: 0;
+  min-width: 0;
+  isolation: isolate;
+}
+.parking-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 54px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  position: relative;
+  z-index: 30;
+}
+.parking-toolbar > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.parking-toolbar-title {
+  font-size: 12px;
+  font-weight: 500;
+}
+.parking-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  background: var(--accent);
+}
+.parking-toolbar .icon-button {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  width: 33px;
+  height: 33px;
+}
+.parking-canvas {
+  height: clamp(450px, 62vh, 760px);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+}
+.parking-canvas canvas {
+  display: block;
+  outline-offset: -4px;
+}
+.parking-canvas canvas:focus-visible {
+  outline: 3px solid var(--accent);
+}
+.parking-stage-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 12px 18px;
+  font-size: 10px;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+}
+.parking-loading,
+.parking-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  padding: 30px;
+  text-align: center;
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+}
+.parking-loading {
+  z-index: 25;
+  font-size: 12px;
+}
+.parking-loading .skeleton {
+  height: 24px;
+  width: 160px;
+}
+.parking-fallback {
+  touch-action: auto;
+}
+.parking-fallback h2 {
+  color: var(--text-primary);
+  font-size: 18px;
+}
+.parking-fallback p {
+  font-size: 12px;
+  max-width: 330px;
+  line-height: 1.9;
+}
+.parking-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.parking-sidebar > .panel {
+  padding: 18px;
+  border-radius: 20px;
+}
+.parking-sidebar h2 {
+  font-size: 13px;
+  margin: 0;
+}
+.parking-sidebar .panel-heading {
+  margin-bottom: 14px;
+}
+.parking-sidebar .panel-heading > span {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+.parking-zone-row {
+  display: flex;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 4px 7px 4px 0;
+  margin-top: 5px;
+}
+.parking-zone-row.selected {
+  border-color: var(--border);
+  background: var(--accent-soft);
+}
+.parking-zone-choice {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 7px;
+  border: 0;
+  text-align: left;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.parking-zone-code {
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--zone-color) 15%, var(--panel));
+  color: var(--zone-color);
+  width: 33px;
+  height: 33px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.parking-zone-choice > span:nth-child(2) {
+  flex: 1;
+}
+.parking-zone-choice strong {
+  display: block;
+  font-size: 10px;
+  line-height: 1.8;
+}
+.parking-zone-choice small {
+  display: block;
+  font-size: 9px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+.parking-zone-choice > b {
+  font-size: 16px;
+  text-align: right;
+}
+.parking-zone-row input {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+.parking-selected-zone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.parking-selected-zone > span {
+  background: var(--zone-color);
+  color: white;
+  font-size: 15px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.parking-selected-zone small {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 10px;
+  margin-top: 4px;
+}
+.parking-selected-capacity {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 17px 0;
+}
+.parking-selected-capacity strong {
+  font-size: 39px;
+  font-weight: 600;
+  line-height: 1;
+}
+.parking-selected-capacity span {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.parking-zone-details .field {
+  font-size: 11px;
+}
+.parking-zone-details .field select {
+  padding: 10px;
+  font-size: 12px;
+  width: 100%;
+}
+.parking-zone-details .checkbox-field {
+  margin: 12px 0;
+  font-size: 11px;
+}
+.parking-floor-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.parking-floor-list button {
+  padding: 8px 4px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+  border-radius: 9px;
+  font-size: 10px;
+  cursor: pointer;
+}
+.parking-floor-list button strong {
+  display: block;
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+.parking-floor-list button[aria-pressed="true"] {
+  border-color: var(--zone-color);
+  background: var(--accent-soft);
+}
+.parking-data-note {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 12px 0 0;
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+.parking-display h2 {
+  margin-bottom: 13px;
+}
+.parking-toggle {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+  cursor: pointer;
+}
+.parking-toggle span {
+  flex: 1;
+}
+.parking-toggle input {
+  accent-color: var(--accent);
+}
+.parking-cctv h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.parking-cctv p {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin: 12px 0 5px;
+}
+.parking-cctv small {
+  font-size: 10px;
+  color: var(--text-subtle);
+}
+.parking-disclaimer {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1.9;
+  padding: 0 12px;
+}
+.parking-demo-label {
+  position: absolute;
+  left: 12px;
+  bottom: 60px;
+  border-radius: 8px;
+  background: var(--surface-warm);
+  color: var(--text-primary);
+  padding: 7px 10px;
+  font-size: 10px;
+  z-index: 26;
+}
+.zone-label {
+  --zone-color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-bottom: 3px solid var(--zone-color);
+  background: var(--panel);
+  color: var(--text-primary);
+  border-radius: 9px;
+  padding: 6px 9px;
+  white-space: nowrap;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transform: translateY(-8px);
+}
+.zone-label > strong {
+  font-size: 13px;
+  color: var(--zone-color);
+}
+.zone-label > span {
+  font-size: 9px;
+  text-align: left;
+  line-height: 1.5;
+}
+.zone-label small {
+  font-size: 8px;
+  display: block;
+  color: var(--text-secondary);
+}
+.zone-label.selected {
+  outline: 2px solid var(--zone-color);
+  outline-offset: 2px;
+}
+.garage-floor-label {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text-primary);
+  font-size: 8px;
+  border-radius: 4px;
+  padding: 2px 5px;
+  cursor: pointer;
+}
+.camera-map-marker {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--panel);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 6px;
+  border-radius: 8px;
+  font-size: 10px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.parking-selection {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-top: 12px;
+}
+@media (max-width: 1200px) {
+  .parking-workspace {
+    grid-template-columns: minmax(0, 1fr) 270px;
+  }
+  .parking-sidebar > .panel {
+    padding: 14px;
+  }
+  .parking-canvas {
+    height: 560px;
+  }
+  .zone-label > span {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .parking-workspace {
+    grid-template-columns: 1fr;
+  }
+  .parking-stage.panel {
+    position: relative;
+    top: auto;
+  }
+  .parking-canvas {
+    height: 490px;
+  }
+  .parking-sidebar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .parking-capacity-bar small {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+@media (max-width: 560px) {
+  .parking-page {
+    gap: 14px;
+  }
+  .parking-page .page-heading {
+    align-items: flex-start;
+  }
+  .parking-page .page-heading h1 {
+    font-size: 25px;
+  }
+  .parking-model-badge {
+    padding: 7px 9px;
+    font-size: 9px;
+  }
+  .parking-page .page-heading p:not(.parking-eyebrow) {
+    font-size: 11px;
+  }
+  .parking-capacity-bar {
+    padding: 13px;
+    gap: 9px 13px;
+    font-size: 10px;
+  }
+  .parking-capacity-bar strong {
+    font-size: 20px;
+  }
+  .parking-capacity-bar > span:nth-child(2) {
+    display: none;
+  }
+  .parking-canvas {
+    height: 370px;
+  }
+  .parking-sidebar {
+    grid-template-columns: 1fr;
+  }
+  .parking-stage-footer {
+    font-size: 9px;
+  }
+  .parking-stage-footer > span:last-child {
+    display: none;
+  }
+  .parking-sidebar > .panel {
+    padding: 16px;
+  }
+  .parking-zone-choice strong {
+    font-size: 12px;
+  }
+  .zone-label {
+    padding: 4px 6px;
+  }
+  .zone-label > strong {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .parking-page *,
+  .parking-page *::before,
+  .parking-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.parking-html-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.parking-world-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  pointer-events: auto;
+  visibility: hidden;
+}
+.parking-mobile-details {
+  width: 100%;
+  justify-content: center;
+  padding: 14px;
+  font-size: 12px;
+}
+.parking-mobile-drawer .modal {
+  position: fixed;
+  top: auto;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: 100% !important;
+  max-width: 600px;
+  max-height: 78dvh;
+  border-radius: 24px 24px 0 0;
+}
+.parking-mobile-drawer .modal-body {
+  max-height: 65dvh;
+  overflow: auto;
+  padding: 16px;
+}
+.parking-mobile-drawer .parking-sidebar {
+  display: flex;
+  gap: 12px;
+}
+.home-kpi:has(.parking-occupancy-split) > .home-kpi-icon {
+  display: none;
+}
+.home-kpi:has(.parking-occupancy-split) > div {
+  width: 100%;
+}
+.parking-occupancy-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 14px 0;
+}
+.parking-occupancy-category + .parking-occupancy-category {
+  border-left: 1px solid var(--border);
+  padding-left: 16px;
+}
+.parking-occupancy-category h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.parking-occupancy-number {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 7px 0;
+  white-space: nowrap;
+}
+.parking-occupancy-number strong {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+}
+.parking-occupancy-number > span {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.parking-occupancy-meter {
+  height: 5px;
+  background: var(--accent-soft);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 7px;
+}
+.parking-occupancy-meter i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 20px;
+}
+.parking-occupancy-category:nth-child(2) .parking-occupancy-meter i {
+  background: var(--chart-2);
+}
+.parking-occupancy-category > small {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+.parking-occupancy-category .occupancy-warning {
+  font-size: 10px;
+  line-height: 1.6;
+  margin-top: 5px;
+}
+.comparison-page {
+  --comparison-a: var(--chart-4);
+  --comparison-b: var(--chart-6);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.comparison-page .page-heading {
+  margin-bottom: 0;
+}
+.comparison-filters {
+  padding: 22px;
+}
+.comparison-filter-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.comparison-filter-top p {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.comparison-periods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.comparison-period {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 18px;
+  min-width: 0;
+}
+.comparison-period legend {
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.comparison-period legend i,
+.comparison-legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+.period-a legend i,
+.comparison-dot-a {
+  background: var(--comparison-a);
+}
+.period-b legend i,
+.comparison-dot-b {
+  background: var(--comparison-b);
+}
+.comparison-period .field,
+.comparison-options .field {
+  font-size: 11px;
+}
+.comparison-period input {
+  min-width: 0;
+  width: 100%;
+}
+.comparison-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 15px;
+  align-items: end;
+  margin-top: 18px;
+}
+.comparison-options select {
+  width: 100%;
+}
+.comparison-context {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.comparison-context > span {
+  margin-left: auto;
+  font-size: 10px;
+}
+.comparison-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.comparison-summary .panel {
+  padding: 20px;
+}
+.comparison-summary small {
+  display: block;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.comparison-summary strong {
+  display: block;
+  font-size: 29px;
+  margin: 10px 0;
+}
+.comparison-summary strong span {
+  font-size: 12px;
+  font-weight: 400;
+}
+.comparison-summary p {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+.comparison-chart .panel-heading {
+  align-items: flex-start;
+  gap: 12px;
+}
+.comparison-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.comparison-legend button {
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--text-primary);
+}
+.comparison-legend button[aria-pressed="false"] {
+  opacity: 0.4;
+}
+.comparison-plot {
+  width: 100%;
+  overflow: auto;
+}
+.comparison-plot svg {
+  width: 100%;
+  min-width: 590px;
+  display: block;
+}
+.comparison-plot g[role="button"] {
+  cursor: crosshair;
+}
+.comparison-plot g[role="button"]:focus {
+  outline: none;
+}
+.comparison-plot g[role="button"]:focus rect {
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+.comparison-tooltip {
+  margin-top: 9px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: var(--accent-soft);
+  padding: 10px 14px;
+  border-radius: 10px;
+  min-height: 35px;
+}
+.comparison-report-notes {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.9;
+  padding: 0 0 15px;
+}
+.comparison-table {
+  max-height: 520px;
+  overflow: auto;
+}
+.comparison-table table {
+  width: 100%;
+  min-width: 680px;
+}
+.comparison-table th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  z-index: 1;
+}
+.comparison-table tr.partial {
+  background: var(--surface-warm);
+}
+.comparison-table tfoot {
+  font-weight: 600;
+}
+.comparison-updated {
+  font-size: 10px;
+  color: var(--text-secondary);
+  margin-top: 13px;
+}
+@media (max-width: 1000px) {
+  .comparison-options {
+    grid-template-columns: 1fr 1fr;
+  }
+  .comparison-summary {
+    gap: 12px;
+  }
+  .comparison-summary .panel {
+    padding: 15px;
+  }
+  .comparison-summary strong {
+    font-size: 23px;
+  }
+}
+@media (max-width: 600px) {
+  .comparison-periods,
+  .comparison-summary {
+    grid-template-columns: 1fr;
+  }
+  .comparison-filters {
+    padding: 16px;
+  }
+  .comparison-filter-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .comparison-filter-top .range-group {
+    width: 100%;
+  }
+  .comparison-options {
+    grid-template-columns: 1fr;
+  }
+  .comparison-page .page-heading {
+    flex-wrap: wrap;
+  }
+  .comparison-chart .panel-heading {
+    flex-direction: column;
+  }
+  .comparison-context > span {
+    margin-left: 0;
+  }
+  .comparison-summary strong {
+    margin: 5px 0;
+    font-size: 27px;
+  }
+}
+
+.comparison-report-notes {
+  padding: 0 22px 15px;
+}
+.comparison-updated {
+  padding: 0 22px 16px;
+}
+.comparison-tooltip {
+  margin: 9px 18px 18px;
+}
+.breakdown .panel-heading {
+  gap: 12px;
+  align-items: flex-start;
+}
+.breakdown-direction {
+  flex-shrink: 0;
+  width: auto;
+  min-width: 95px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 11px;
+}
+.breakdown .panel-heading > div {
+  min-width: 0;
+}
+@media (max-width: 560px) {
+  .breakdown .panel-heading {
+    flex-wrap: wrap;
+  }
+}
+.home-kpi:has(.traffic-split) > .home-kpi-icon {
+  display: none;
+}
+.home-kpi:has(.traffic-split) > div {
+  width: 100%;
+}
+.traffic-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0 10px;
+}
+.traffic-category + .traffic-category {
+  padding-left: 16px;
+  border-left: 1px solid var(--border);
+}
+.traffic-category h3 {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+}
+.traffic-number {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 8px;
+}
+.traffic-number strong {
+  font-size: 31px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+.traffic-number small,
+.traffic-total {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+.traffic-total {
+  margin: 8px 0;
+}
+.counting-mode {
+  margin: 12px 0;
+}
+.segment-coordinates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+.segment-coordinates > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.segment-coordinates > div > button {
+  grid-column: 1/-1;
+}
+.segment-roi-actions {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.segment-roi-actions .field {
+  flex: 1;
+  min-width: 120px;
+}
+@media (max-width: 560px) {
+  .segment-coordinates {
+    grid-template-columns: 1fr;
+  }
+}
+/* RTSP incidents are visible to camera administrators. */
+.header-icon {
+  position: relative;
+}
+.notification-count {
+  position: absolute;
+  top: -4px;
+  right: -5px;
+  min-width: 20px;
+  padding: 2px 5px;
+  border-radius: 20px;
+  color: white;
+  background: #d83a40;
+  font-size: 12px;
+  font-weight: 700;
+}
+.rtsp-notification {
+  padding: 16px;
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid #d83a40;
+  border-radius: 14px;
+}
+.rtsp-notification.is-recovered {
+  border-left-color: #19a879;
+}
+.worker-status-panel {
+  padding: 20px;
+  margin-bottom: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+}
+.worker-status-panel h2 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+.worker-status-panel summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 600;
+}
+.worker-state {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 10px;
+  background: #f5e7bf;
+  color: #714d12;
+  font-size: 0.85rem;
+}
+.worker-state.state-running {
+  color: #155f44;
+  background: #d5f5e5;
+}
+.worker-state.state-stopped,
+.worker-state.state-stale {
+  color: #9a252b;
+  background: #ffe0e0;
+}
+.worker-state.state-disabled,
+.worker-state.state-unknown {
+  color: var(--text-muted);
+  background: var(--surface);
+}
+.worker-status-panel .table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}

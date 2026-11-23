@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS camera_rtsp_health (
+  camera_id BIGINT NOT NULL PRIMARY KEY,
+  failure_count INT UNSIGNED NOT NULL DEFAULT 0,
+  first_failed_at DATETIME(6) NULL,
+  last_failed_at DATETIME(6) NULL,
+  alerted_at DATETIME(6) NULL,
+  recovered_at DATETIME(6) NULL,
+  last_frame_at DATETIME(6) NULL,
+  reason VARCHAR(32) NULL,
+  updated_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

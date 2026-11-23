@@ -1,0 +1,4 @@
+{
+  "motorcycles": ["motorcycle", "motorcyecle", "motorbike", "motorcycles", "motorbikes", "bike", "scooter", "มอเตอร์ไซค์", "มอเตอร์ไซด์", "รถจักรยานยนต์", "จักรยานยนต์"],
+  "cars": ["car", "cars", "sedan", "suv", "van", "truck", "pickup", "pickuptruck", "bus", "รถยนต์", "รถเก๋ง", "รถกระบะ", "กระบะ", "รถบรรทุก", "รถตู้", "รถโดยสาร", "รถบรรทุก/กระบะ"]
+}
